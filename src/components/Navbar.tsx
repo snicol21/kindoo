@@ -17,15 +17,23 @@ function NavbarUserFallback() {
 export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-        {/* Logo — static, no auth needed */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-semibold hover:opacity-80 transition-opacity"
-        >
-          <Image src="/icons/favicon.svg" alt="DigitalFob" width={20} height={20} />
-          <span>DigitalFob</span>
-        </Link>
+      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          {/* Logo — static, no auth needed */}
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-2 font-semibold hover:opacity-80 transition-opacity"
+          >
+            <Image src="/icons/favicon.svg" alt="DigitalFob" width={20} height={20} />
+            <span>DigitalFob</span>
+          </Link>
+          <a
+            href="https://snicol.com"
+            className="shrink-0 whitespace-nowrap text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
+          >
+            ‹ snicol.com
+          </a>
+        </div>
 
         {/* Right side — isolated async boundary */}
         <Suspense fallback={<NavbarUserFallback />}>
